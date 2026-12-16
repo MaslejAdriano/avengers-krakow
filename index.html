@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers: Doomsday — Multikino Kraków (pt. 18.12.2026, 2D Napisy)</title>
+  <meta name="description" content="Dostępność miejsc na wszystkie 13 piątkowych seansów Avengers: Doomsday (2D Napisy) w Multikinie Kraków, 18.12.2026." />
+  <style>
+    :root {
+      --bg: #0f1219;
+      --surface: #181d29;
+      --surface-2: #212838;
+      --border: #2c3549;
+      --text: #f3f6fb;
+      --muted: #9aa7be;
+      --accent: #e5007d;
+      --accent-soft: rgba(229, 0, 125, 0.16);
+      --infinity: #823ee8;
+      --laser: #2272c4;
+      --ok: #10b981;
+      --ok-bg: rgba(16, 185, 129, 0.16);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.16);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.18);
+      --vip: #343a63;
+      --std: #e5007d;
+      --promo: #008a5e;
+      --super: #5a7cd6;
+      --taken: #9ea2a8;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-accent {
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--infinity), var(--laser));
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 18px 14px 110px;
+    }
+
+    header {
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ff7ac0;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4.6vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .note-banner {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .legend {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      font-size: 13px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .seat-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      background: #fff;
+      border: 2.5px solid currentColor;
+      display: inline-block;
+      flex: none;
+    }
+
+    .seat-dot.taken {
+      background: var(--taken);
+      border-color: var(--taken);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: 14px -14px 16px;
+      padding: 10px 14px;
+      background: rgba(15, 18, 25, 0.92);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { border-color: #4b5978; }
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-ghost:hover { background: var(--surface-2); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 780px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1180px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card.picked {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .card-head {
+      padding: 13px 14px 10px;
+      border-bottom: 2px solid var(--accent);
+      background: linear-gradient(180deg, #1d2332 0%, #171c28 100%);
+    }
+
+    .card.infinity .card-head {
+      border-bottom-color: var(--infinity);
+    }
+
+    .card-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .time-block {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .time-start {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .time-end {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sala-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #2b3449;
+      color: #e6edf8;
+      text-transform: uppercase;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .badge.ok { background: var(--ok-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .badge.warn { background: var(--warn-bg); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .badge.bad { background: var(--bad-bg); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    .badge.inf { background: rgba(130, 62, 232, 0.28); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.45); }
+    .badge.laser { background: rgba(34, 114, 196, 0.24); color: #93c5fd; border: 1px solid rgba(59,130,246,0.38); }
+
+    .prices {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .price-chip strong { color: var(--text); font-weight: 700; }
+    .price-chip strong.sold { color: #f87171; }
+    .mini-box {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: #fff;
+      border: 2px solid currentColor;
+      display: inline-block;
+    }
+
+    .map-wrap {
+      position: relative;
+      background: #f7f7f7;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .map-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      background: rgba(15, 18, 25, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .card-foot {
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-pick {
+      flex: 1;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-pick.picked {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #06281c;
+    }
+
+    .btn-buy {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity 0.15s ease;
+    }
+    .btn-buy:hover { opacity: 0.92; }
+
+    /* Floating pick bar */
+    .pick-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%) translateY(120px);
+      width: min(640px, calc(100% - 24px));
+      background: #141925;
+      border: 1.5px solid var(--ok);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+      transition: transform 0.22s ease;
+    }
+    .pick-bar.visible { transform: translateX(-50%) translateY(0); }
+    .pick-info { font-size: 13px; line-height: 1.35; }
+    .pick-info strong { color: #6ee7b7; display: block; font-size: 14px; }
+    .pick-actions { display: flex; gap: 8px; flex: none; }
+    .btn-copy {
+      appearance: none;
+      border: none;
+      background: var(--ok);
+      color: #05261a;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-clear {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    /* Lightbox modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 14, 0.92);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      padding: 12px;
+    }
+    .modal.open { display: flex; }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 4px 12px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .modal-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .modal-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      background: #f7f7f7;
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .modal-bottom {
+      max-width: 1200px;
+      width: 100%;
+      margin: 12px auto 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-nav {
+      display: flex;
+      gap: 8px;
+    }
+    .modal-nav button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: #10b981;
+      color: #05261a;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 80;
+      transition: transform 0.2s ease;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent"></div>
+  <div class="container">
+    <header>
+      <div class="eyebrow">🎬 Multikino Kraków • Piątek 18.12.2026</div>
+      <h1>Avengers: Doomsday — 2D Napisy</h1>
+      <p class="subtitle">
+        Wszystkie 13 piątkowych seansów z polskimi napisami (13:20–23:50). Stan miejsc pobrany <strong>16.12.2026 o 11:55</strong>.
+        Kliknij dowolną mapę, żeby powiększyć, albo zaznacz pasujące godziny i skopiuj wybór na czat.
+      </p>
+      <div class="note-banner">
+        <strong>Info o 3D:</strong> w piątek 18.12 brak seansów 3D z napisami — jedyny seans 3D (17:00) jest z dubbingiem. Czas trwania seansu z reklamami to ok. 2h 57m (film 2h 45m). Pod kinem bezpłatny parking.
+      </div>
+      <div class="legend" aria-label="Legenda kolorów stref">
+        <span class="legend-item"><span class="seat-dot" style="color: var(--vip)"></span> VIP (wolne)</span>
+        <span class="legend-item"><span class="seat-dot" style="color: var(--std)"></span> Standard (wolne)</span>
+        <span class="legend-item"><span class="seat-dot" style="color: var(--promo)"></span> Promo (wolne)</span>
+        <span class="legend-item"><span class="seat-dot" style="color: var(--super)"></span> Super Promo (wolne)</span>
+        <span class="legend-item"><span class="seat-dot taken"></span> Wypełnione = zajęte</span>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">Wszystkie (13)</button>
+        <button class="filter-btn" data-filter="loose">Dużo miejsc (9)</button>
+        <button class="filter-btn" data-filter="evening">Wieczór 18:00+ (8)</button>
+        <button class="filter-btn" data-filter="afternoon">Popołudnie 13–17 (5)</button>
+        <button class="filter-btn" data-filter="infinity">INFINITY VISION (2)</button>
+      </div>
+      <div class="toolbar-actions">
+        <a class="btn-ghost" href="kolaz.png" target="_blank" rel="noopener">🖼 Pełny kolaż PNG</a>
+      </div>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      Multikino Kraków (ul. Dobrego Pasterza 128) • Repertuar na piątek 18.12.2026 • Zrzuty ze strony rezerwacji Multikina (16.12.2026, 11:55).
+    </footer>
+  </div>
+
+  <!-- Floating selection bar -->
+  <div class="pick-bar" id="pickBar">
+    <div class="pick-info">
+      <strong id="pickCount">Wybrano: 0</strong>
+      <span id="pickList"></span>
+    </div>
+    <div class="pick-actions">
+      <button class="btn-clear" id="clearPicks" title="Wyczyść wybór">Wyczyść</button>
+      <button class="btn-copy" id="copyPicks">📋 Kopiuj na czat</button>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-top">
+      <div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-sub" id="modalSub"></div>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Zamknij">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <img id="modalImg" src="" alt="Mapa sali" />
+    </div>
+    <div class="modal-bottom">
+      <div class="modal-nav">
+        <button id="modalPrev">← Poprzednia</button>
+        <button id="modalNext">Następna →</button>
+      </div>
+      <div style="display:flex; gap:8px; flex:1; justify-content:flex-end;">
+        <button class="btn-pick" id="modalPick" style="max-width:210px;"></button>
+        <a class="btn-buy" id="modalBuy" href="#" target="_blank" rel="noopener" style="max-width:210px;">Kup bilety ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Skopiowano wybór! Wklej ekipie na czat 👍</div>
+
+  <script>
+    const SESSIONS = [
+      {
+        id: "142169", time: "13:20", end: "16:17", sala: "Sala 4",
+        img: "img/13-20_142169.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/142169",
+        laser: true, infinity: false, vipSoldOut: true,
+        status: "busy", statusLabel: "Mocno zajęta",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148378", time: "13:40", end: "16:37", sala: "Sala 2",
+        img: "img/13-40_148378.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148378",
+        laser: true, infinity: true, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta",
+        prices: { vip: "38,90 zł", std: "33,90 zł", promo: "28,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148406", time: "15:10", end: "18:07", sala: "Sala 10",
+        img: "img/15-10_148406.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148406",
+        laser: true, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta",
+        prices: { vip: "38,90 zł", std: "33,90 zł", promo: "28,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "140078", time: "15:15", end: "18:12", sala: "Sala 12",
+        img: "img/15-15_140078.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140078",
+        laser: false, infinity: false, vipSoldOut: false,
+        status: "mid", statusLabel: "Zajęty środek",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148443", time: "16:30", end: "19:27", sala: "Sala 7",
+        img: "img/16-30_148443.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148443",
+        laser: true, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148403", time: "18:30", end: "21:27", sala: "Sala 10",
+        img: "img/18-30_148403.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148403",
+        laser: true, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta (hit!)",
+        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "140080", time: "19:00", end: "21:57", sala: "Sala 12",
+        img: "img/19-00_140080.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140080",
+        laser: false, infinity: false, vipSoldOut: true,
+        status: "busy", statusLabel: "Mocno zajęta",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148442", time: "19:50", end: "22:47", sala: "Sala 7",
+        img: "img/19-50_148442.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148442",
+        laser: true, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta (hit!)",
+        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "140060", time: "20:40", end: "23:37", sala: "Sala 4",
+        img: "img/20-40_140060.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140060",
+        laser: true, infinity: false, vipSoldOut: true,
+        status: "busy", statusLabel: "Mocno zajęta",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148376", time: "21:15", end: "00:12", sala: "Sala 2",
+        img: "img/21-15_148376.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148376",
+        laser: true, infinity: true, vipSoldOut: false,
+        status: "loose", statusLabel: "Dużo miejsc",
+        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148312", time: "21:50", end: "00:47", sala: "Sala 8",
+        img: "img/21-50_148312.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148312",
+        laser: false, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta",
+        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148392", time: "22:20", end: "01:17", sala: "Sala 12",
+        img: "img/22-20_148392.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148392",
+        laser: false, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      },
+      {
+        id: "148487", time: "23:50", end: "02:47", sala: "Sala 5",
+        img: "img/23-50_148487.webp",
+        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148487",
+        laser: true, infinity: false, vipSoldOut: false,
+        status: "loose", statusLabel: "Prawie pusta",
+        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
+      }
+    ];
+
+    let activeFilter = "all";
+    const picks = new Set(JSON.parse(localStorage.getItem("avengers_picks") || "[]"));
+    let modalIndex = -1;
+
+    function getFiltered() {
+      return SESSIONS.filter(s => {
+        if (activeFilter === "loose") return s.status === "loose";
+        if (activeFilter === "evening") return s.time >= "18:00";
+        if (activeFilter === "afternoon") return s.time < "18:00";
+        if (activeFilter === "infinity") return s.infinity;
+        return true;
+      });
+    }
+
+    function savePicks() {
+      localStorage.setItem("avengers_picks", JSON.stringify([...picks]));
+      updatePickBar();
+    }
+
+    function togglePick(id) {
+      if (picks.has(id)) picks.delete(id);
+      else picks.add(id);
+      savePicks();
+      render();
+      if (modalIndex >= 0) syncModal();
+    }
+
+    function updatePickBar() {
+      const bar = document.getElementById("pickBar");
+      const chosen = SESSIONS.filter(s => picks.has(s.id));
+      if (!chosen.length) {
+        bar.classList.remove("visible");
+        return;
+      }
+      bar.classList.add("visible");
+      document.getElementById("pickCount").textContent = `Wybrane godziny (${chosen.length}):`;
+      document.getElementById("pickList").textContent = chosen.map(s => `${s.time} (${s.sala})`).join(" • ");
+    }
+
+    function render() {
+      const grid = document.getElementById("grid");
+      const list = getFiltered();
+      grid.innerHTML = list.map((s) => {
+        const isPicked = picks.has(s.id);
+        const statusCls = s.status === "loose" ? "ok" : s.status === "mid" ? "warn" : "bad";
+        return `
+          <article class="card ${s.infinity ? "infinity" : ""} ${isPicked ? "picked" : ""}">
+            <div class="card-head">
+              <div class="card-row-top">
+                <div class="time-block">
+                  <span class="time-start">${s.time}</span>
+                  <span class="time-end">– ${s.end}</span>
+                </div>
+                <span class="sala-tag">${s.sala}</span>
+              </div>
+              <div class="badges">
+                <span class="badge ${statusCls}">${s.statusLabel}</span>
+                ${s.infinity ? '<span class="badge inf">INFINITY VISION</span>' : ""}
+                ${s.laser ? '<span class="badge laser">LASER</span>' : ""}
+                ${s.vipSoldOut ? '<span class="badge bad">VIP WYPRZEDANE</span>' : ""}
+              </div>
+              <div class="prices">
+                <span class="price-chip"><span class="mini-box" style="color:var(--vip)"></span> VIP: <strong class="${s.vipSoldOut ? "sold" : ""}">${s.vipSoldOut ? "brak" : s.prices.vip}</strong></span>
+                <span class="price-chip"><span class="mini-box" style="color:var(--std)"></span> Std: <strong>${s.prices.std}</strong></span>
+                <span class="price-chip"><span class="mini-box" style="color:var(--promo)"></span> Promo: <strong>${s.prices.promo}</strong></span>
+                <span class="price-chip"><span class="mini-box" style="color:var(--super)"></span> Super: <strong>${s.prices.sup}</strong></span>
+              </div>
+            </div>
+            <div class="map-wrap" data-open="${s.id}">
+              <img src="${s.img}" alt="Mapa sali ${s.sala} o godzinie ${s.time}" loading="lazy" />
+              <span class="zoom-hint">🔍 Powiększ</span>
+            </div>
+            <div class="card-foot">
+              <button class="btn-pick ${isPicked ? "picked" : ""}" data-pick="${s.id}">
+                ${isPicked ? "✓ Pasuje mi" : "+ Pasuje mi"}
+              </button>
+              <a class="btn-buy" href="${s.url}" target="_blank" rel="noopener">Kup bilety ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModalById(id) {
+      modalIndex = SESSIONS.findIndex(s => s.id === id);
+      if (modalIndex < 0) return;
+      syncModal();
+      document.getElementById("modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+      document.body.style.overflow = "";
+      modalIndex = -1;
+    }
+
+    function syncModal() {
+      const s = SESSIONS[modalIndex];
+      if (!s) return;
+      const tags = [s.sala, s.infinity ? "INFINITY VISION" : null, s.laser ? "Laser" : null, s.statusLabel].filter(Boolean).join(" • ");
+      document.getElementById("modalTitle").textContent = `${s.time} – ${s.end} (${s.sala})`;
+      document.getElementById("modalSub").textContent = `${tags}  |  VIP: ${s.vipSoldOut ? "wyprzedane" : s.prices.vip}, Std: ${s.prices.std}, Promo: ${s.prices.promo}, Super: ${s.prices.sup}`;
+      document.getElementById("modalImg").src = s.img;
+      document.getElementById("modalBuy").href = s.url;
+      const pickBtn = document.getElementById("modalPick");
+      const isPicked = picks.has(s.id);
+      pickBtn.textContent = isPicked ? "✓ Pasuje mi" : "+ Pasuje mi";
+      pickBtn.classList.toggle("picked", isPicked);
+    }
+
+    document.getElementById("filters").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("grid").addEventListener("click", (e) => {
+      const pickBtn = e.target.closest("[data-pick]");
+      if (pickBtn) {
+        togglePick(pickBtn.dataset.pick);
+        return;
+      }
+      const mapWrap = e.target.closest("[data-open]");
+      if (mapWrap) {
+        openModalById(mapWrap.dataset.open);
+      }
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modal").addEventListener("click", (e) => {
+      if (e.target.id === "modal") closeModal();
+    });
+    document.getElementById("modalPrev").addEventListener("click", () => {
+      modalIndex = (modalIndex - 1 + SESSIONS.length) % SESSIONS.length;
+      syncModal();
+    });
+    document.getElementById("modalNext").addEventListener("click", () => {
+      modalIndex = (modalIndex + 1) % SESSIONS.length;
+      syncModal();
+    });
+    document.getElementById("modalPick").addEventListener("click", () => {
+      if (modalIndex >= 0) togglePick(SESSIONS[modalIndex].id);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (modalIndex < 0) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") { modalIndex = (modalIndex - 1 + SESSIONS.length) % SESSIONS.length; syncModal(); }
+      if (e.key === "ArrowRight") { modalIndex = (modalIndex + 1) % SESSIONS.length; syncModal(); }
+    });
+
+    document.getElementById("clearPicks").addEventListener("click", () => {
+      picks.clear();
+      savePicks();
+      render();
+    });
+
+    document.getElementById("copyPicks").addEventListener("click", async () => {
+      const chosen = SESSIONS.filter(s => picks.has(s.id));
+      if (!chosen.length) return;
+      const msg = `Avengers: Doomsday (pt. 18.12, Multikino Kraków, 2D Napisy) — pasują mi:\n` +
+        chosen.map(s => `• ${s.time} (${s.sala}${s.infinity ? ", INFINITY VISION" : ""})`).join("\n");
+      try {
+        await navigator.clipboard.writeText(msg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    });
+
+    render();
+    updatePickBar();
+  </script>
+</body>
+</html>
