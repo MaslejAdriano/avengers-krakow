@@ -529,7 +529,11 @@
       position: fixed;
       top: 18px;
       left: 50%;
-      transform: translateX(-50%) translateY(-80px);
+      transform: translateX(-50%) translateY(-160px);
+      opacity: 0;
+      pointer-events: none;
+      max-width: calc(100% - 28px);
+      text-align: center;
       background: #10b981;
       color: #05261a;
       font-weight: 800;
@@ -538,9 +542,9 @@
       border-radius: 999px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
       z-index: 80;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     footer {
       margin-top: 28px;
