@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Avengers: Doomsday — Multikino Kraków (pt. 18.12.2026, 2D Napisy)</title>
-  <meta name="description" content="Dostępność miejsc na wszystkie 13 piątkowych seansów Avengers: Doomsday (2D Napisy) w Multikinie Kraków, 18.12.2026." />
+  <meta name="description" content="Aktualizowane co 30 minut mapy wolnych miejsc na wszystkie piątkowe seanse Avengers: Doomsday (2D Napisy) w Multikinie Kraków, 18.12.2026." />
   <style>
     :root {
       --bg: #0f1219;
@@ -14,7 +14,6 @@
       --text: #f3f6fb;
       --muted: #9aa7be;
       --accent: #e5007d;
-      --accent-soft: rgba(229, 0, 125, 0.16);
       --infinity: #823ee8;
       --laser: #2272c4;
       --ok: #10b981;
@@ -51,9 +50,7 @@
       padding: 18px 14px 110px;
     }
 
-    header {
-      margin-bottom: 16px;
-    }
+    header { margin-bottom: 16px; }
 
     .eyebrow {
       display: inline-flex;
@@ -81,19 +78,63 @@
       line-height: 1.45;
     }
 
-    .note-banner {
+    .live-bar {
       margin-top: 12px;
       padding: 10px 13px;
       border-radius: 12px;
-      background: rgba(245, 158, 11, 0.11);
-      border: 1px solid rgba(245, 158, 11, 0.32);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+    }
+
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #d1fae5;
+      line-height: 1.35;
+    }
+
+    .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+      flex: none;
+    }
+
+    .btn-refresh {
+      appearance: none;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.18);
+      color: #ecfdf5;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-refresh:hover { background: rgba(16, 185, 129, 0.28); }
+
+    .note-banner {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
       color: #fde68a;
       font-size: 13px;
       line-height: 1.4;
     }
 
     .legend {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 11px 14px;
       border-radius: 12px;
       background: var(--surface);
@@ -175,12 +216,6 @@
       color: #fff;
     }
 
-    .toolbar-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
     .btn-ghost {
       text-decoration: none;
       border: 1px solid var(--border);
@@ -217,7 +252,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.15s ease;
     }
 
     .card.picked {
@@ -231,9 +266,7 @@
       background: linear-gradient(180deg, #1d2332 0%, #171c28 100%);
     }
 
-    .card.infinity .card-head {
-      border-bottom-color: var(--infinity);
-    }
+    .card.infinity .card-head { border-bottom-color: var(--infinity); }
 
     .card-row-top {
       display: flex;
@@ -362,7 +395,6 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     .btn-pick.picked {
       background: var(--ok);
@@ -380,16 +412,16 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 700;
-      transition: opacity 0.15s ease;
     }
     .btn-buy:hover { opacity: 0.92; }
 
-    /* Floating pick bar */
     .pick-bar {
       position: fixed;
       left: 50%;
       bottom: 14px;
-      transform: translateX(-50%) translateY(120px);
+      transform: translateX(-50%) translateY(150px);
+      opacity: 0;
+      pointer-events: none;
       width: min(640px, calc(100% - 24px));
       background: #141925;
       border: 1.5px solid var(--ok);
@@ -401,9 +433,9 @@
       justify-content: space-between;
       gap: 12px;
       z-index: 40;
-      transition: transform 0.22s ease;
+      transition: transform 0.22s ease, opacity 0.22s ease;
     }
-    .pick-bar.visible { transform: translateX(-50%) translateY(0); }
+    .pick-bar.visible { transform: translateX(-50%) translateY(0); opacity: 1; pointer-events: auto; }
     .pick-info { font-size: 13px; line-height: 1.35; }
     .pick-info strong { color: #6ee7b7; display: block; font-size: 14px; }
     .pick-actions { display: flex; gap: 8px; flex: none; }
@@ -431,7 +463,6 @@
       cursor: pointer;
     }
 
-    /* Lightbox modal */
     .modal {
       position: fixed;
       inset: 0;
@@ -454,14 +485,8 @@
       margin: 0 auto;
     }
 
-    .modal-title {
-      font-size: 18px;
-      font-weight: 800;
-    }
-    .modal-sub {
-      font-size: 13px;
-      color: var(--muted);
-    }
+    .modal-title { font-size: 18px; font-weight: 800; }
+    .modal-sub { font-size: 13px; color: var(--muted); }
 
     .modal-close {
       appearance: none;
@@ -509,10 +534,7 @@
       flex-wrap: wrap;
     }
 
-    .modal-nav {
-      display: flex;
-      gap: 8px;
-    }
+    .modal-nav { display: flex; gap: 8px; }
     .modal-nav button {
       appearance: none;
       border: 1px solid var(--border);
@@ -562,9 +584,17 @@
       <div class="eyebrow">🎬 Multikino Kraków • Piątek 18.12.2026</div>
       <h1>Avengers: Doomsday — 2D Napisy</h1>
       <p class="subtitle">
-        Wszystkie 13 piątkowych seansów z polskimi napisami (13:20–23:50). Stan miejsc pobrany <strong>16.12.2026 o 11:55</strong>.
-        Kliknij dowolną mapę, żeby powiększyć, albo zaznacz pasujące godziny i skopiuj wybór na czat.
+        Wszystkie piątkowe seanse z polskimi napisami (od 13:00 do końca dnia). Kliknij mapę, żeby powiększyć, albo zaznacz pasujące godziny i skopiuj wybór na czat.
       </p>
+
+      <div class="live-bar">
+        <div class="live-status">
+          <span class="pulse"></span>
+          <span id="updateLabel">Ładowanie aktualnego stanu miejsc…</span>
+        </div>
+        <button class="btn-refresh" id="refreshBtn">↻ Sprawdź nowsze</button>
+      </div>
+
       <div class="note-banner">
         <strong>Info o 3D:</strong> w piątek 18.12 brak seansów 3D z napisami — jedyny seans 3D (17:00) jest z dubbingiem. Czas trwania seansu z reklamami to ok. 2h 57m (film 2h 45m). Pod kinem bezpłatny parking.
       </div>
@@ -579,25 +609,24 @@
 
     <div class="toolbar">
       <div class="filters" id="filters">
-        <button class="filter-btn active" data-filter="all">Wszystkie (13)</button>
-        <button class="filter-btn" data-filter="loose">Dużo miejsc (9)</button>
-        <button class="filter-btn" data-filter="evening">Wieczór 18:00+ (8)</button>
-        <button class="filter-btn" data-filter="afternoon">Popołudnie 13–17 (5)</button>
-        <button class="filter-btn" data-filter="infinity">INFINITY VISION (2)</button>
+        <button class="filter-btn active" data-filter="all" id="fAll">Wszystkie</button>
+        <button class="filter-btn" data-filter="loose" id="fLoose">Dużo miejsc</button>
+        <button class="filter-btn" data-filter="evening" id="fEvening">Wieczór 18:00+</button>
+        <button class="filter-btn" data-filter="afternoon" id="fAfternoon">Popołudnie 13–17</button>
+        <button class="filter-btn" data-filter="infinity" id="fInfinity">INFINITY VISION</button>
       </div>
       <div class="toolbar-actions">
-        <a class="btn-ghost" href="kolaz.png" target="_blank" rel="noopener">🖼 Pełny kolaż PNG</a>
+        <a class="btn-ghost" id="collageLink" href="kolaz.png" target="_blank" rel="noopener">🖼 Pełny kolaż PNG</a>
       </div>
     </div>
 
     <main class="grid" id="grid"></main>
 
     <footer>
-      Multikino Kraków (ul. Dobrego Pasterza 128) • Repertuar na piątek 18.12.2026 • Zrzuty ze strony rezerwacji Multikina (16.12.2026, 11:55).
+      Multikino Kraków (ul. Dobrego Pasterza 128) • Repertuar na piątek 18.12.2026 • Automatyczne odświeżanie co 30 min (GitHub Actions) do piątku 22:00.
     </footer>
   </div>
 
-  <!-- Floating selection bar -->
   <div class="pick-bar" id="pickBar">
     <div class="pick-info">
       <strong id="pickCount">Wybrano: 0</strong>
@@ -609,7 +638,6 @@
     </div>
   </div>
 
-  <!-- Lightbox -->
   <div class="modal" id="modal" role="dialog" aria-modal="true">
     <div class="modal-top">
       <div>
@@ -618,7 +646,7 @@
       </div>
       <button class="modal-close" id="modalClose" aria-label="Zamknij">✕</button>
     </div>
-    <div class="modal-body" id="modalBody">
+    <div class="modal-body">
       <img id="modalImg" src="" alt="Mapa sali" />
     </div>
     <div class="modal-bottom">
@@ -633,122 +661,51 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Skopiowano wybór! Wklej ekipie na czat 👍</div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const SESSIONS = [
-      {
-        id: "142169", time: "13:20", end: "16:17", sala: "Sala 4",
-        img: "img/13-20_142169.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/142169",
-        laser: true, infinity: false, vipSoldOut: true,
-        status: "busy", statusLabel: "Mocno zajęta",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148378", time: "13:40", end: "16:37", sala: "Sala 2",
-        img: "img/13-40_148378.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148378",
-        laser: true, infinity: true, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta",
-        prices: { vip: "38,90 zł", std: "33,90 zł", promo: "28,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148406", time: "15:10", end: "18:07", sala: "Sala 10",
-        img: "img/15-10_148406.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148406",
-        laser: true, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta",
-        prices: { vip: "38,90 zł", std: "33,90 zł", promo: "28,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "140078", time: "15:15", end: "18:12", sala: "Sala 12",
-        img: "img/15-15_140078.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140078",
-        laser: false, infinity: false, vipSoldOut: false,
-        status: "mid", statusLabel: "Zajęty środek",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148443", time: "16:30", end: "19:27", sala: "Sala 7",
-        img: "img/16-30_148443.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148443",
-        laser: true, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148403", time: "18:30", end: "21:27", sala: "Sala 10",
-        img: "img/18-30_148403.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148403",
-        laser: true, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta (hit!)",
-        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "140080", time: "19:00", end: "21:57", sala: "Sala 12",
-        img: "img/19-00_140080.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140080",
-        laser: false, infinity: false, vipSoldOut: true,
-        status: "busy", statusLabel: "Mocno zajęta",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148442", time: "19:50", end: "22:47", sala: "Sala 7",
-        img: "img/19-50_148442.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148442",
-        laser: true, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta (hit!)",
-        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "140060", time: "20:40", end: "23:37", sala: "Sala 4",
-        img: "img/20-40_140060.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140060",
-        laser: true, infinity: false, vipSoldOut: true,
-        status: "busy", statusLabel: "Mocno zajęta",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148376", time: "21:15", end: "00:12", sala: "Sala 2",
-        img: "img/21-15_148376.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148376",
-        laser: true, infinity: true, vipSoldOut: false,
-        status: "loose", statusLabel: "Dużo miejsc",
-        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148312", time: "21:50", end: "00:47", sala: "Sala 8",
-        img: "img/21-50_148312.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148312",
-        laser: false, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta",
-        prices: { vip: "42,90 zł", std: "37,90 zł", promo: "32,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148392", time: "22:20", end: "01:17", sala: "Sala 12",
-        img: "img/22-20_148392.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148392",
-        laser: false, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      },
-      {
-        id: "148487", time: "23:50", end: "02:47", sala: "Sala 5",
-        img: "img/23-50_148487.webp",
-        url: "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148487",
-        laser: true, infinity: false, vipSoldOut: false,
-        status: "loose", statusLabel: "Prawie pusta",
-        prices: { vip: "40,90 zł", std: "35,90 zł", promo: "30,90 zł", sup: "21,90 zł" }
-      }
-    ];
-
+    let DATA = { updatedAt: "", updatedAtPl: "", version: Date.now(), sessions: [] };
     let activeFilter = "all";
     const picks = new Set(JSON.parse(localStorage.getItem("avengers_picks") || "[]"));
     let modalIndex = -1;
 
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function relativeAge(iso) {
+      if (!iso) return "";
+      const mins = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+      if (mins < 1) return "przed chwilą";
+      if (mins === 1) return "1 min temu";
+      if (mins < 60) return `${mins} min temu`;
+      const hrs = Math.floor(mins / 60);
+      const rem = mins % 60;
+      return rem ? `${hrs}h ${rem} min temu` : `${hrs}h temu`;
+    }
+
+    function updateHeaderStatus() {
+      const lbl = document.getElementById("updateLabel");
+      if (!DATA.updatedAtPl) return;
+      const age = relativeAge(DATA.updatedAt);
+      lbl.innerHTML = `Ostatnia aktualizacja: <strong>${DATA.updatedAtPl}</strong> (${age}) • auto co 30 min`;
+      document.getElementById("collageLink").href = `kolaz.png?v=${DATA.version}`;
+    }
+
+    function updateFilterCounts() {
+      const s = DATA.sessions;
+      document.getElementById("fAll").textContent = `Wszystkie (${s.length})`;
+      document.getElementById("fLoose").textContent = `Dużo miejsc (${s.filter(x => x.status === "loose").length})`;
+      document.getElementById("fEvening").textContent = `Wieczór 18:00+ (${s.filter(x => x.time >= "18:00").length})`;
+      document.getElementById("fAfternoon").textContent = `Popołudnie 13–17 (${s.filter(x => x.time < "18:00").length})`;
+      document.getElementById("fInfinity").textContent = `INFINITY VISION (${s.filter(x => x.infinity).length})`;
+    }
+
     function getFiltered() {
-      return SESSIONS.filter(s => {
+      return DATA.sessions.filter(s => {
         if (activeFilter === "loose") return s.status === "loose";
         if (activeFilter === "evening") return s.time >= "18:00";
         if (activeFilter === "afternoon") return s.time < "18:00";
@@ -772,7 +729,7 @@
 
     function updatePickBar() {
       const bar = document.getElementById("pickBar");
-      const chosen = SESSIONS.filter(s => picks.has(s.id));
+      const chosen = DATA.sessions.filter(s => picks.has(s.id));
       if (!chosen.length) {
         bar.classList.remove("visible");
         return;
@@ -785,9 +742,13 @@
     function render() {
       const grid = document.getElementById("grid");
       const list = getFiltered();
+      const v = DATA.version || "";
       grid.innerHTML = list.map((s) => {
         const isPicked = picks.has(s.id);
         const statusCls = s.status === "loose" ? "ok" : s.status === "mid" ? "warn" : "bad";
+        const seatsLabel = s.totalSeats
+          ? `Wolne: ${s.availableSeats}/${s.totalSeats} (${s.freePct}%)`
+          : s.statusLabel;
         return `
           <article class="card ${s.infinity ? "infinity" : ""} ${isPicked ? "picked" : ""}">
             <div class="card-head">
@@ -799,7 +760,7 @@
                 <span class="sala-tag">${s.sala}</span>
               </div>
               <div class="badges">
-                <span class="badge ${statusCls}">${s.statusLabel}</span>
+                <span class="badge ${statusCls}">${seatsLabel}</span>
                 ${s.infinity ? '<span class="badge inf">INFINITY VISION</span>' : ""}
                 ${s.laser ? '<span class="badge laser">LASER</span>' : ""}
                 ${s.vipSoldOut ? '<span class="badge bad">VIP WYPRZEDANE</span>' : ""}
@@ -812,7 +773,7 @@
               </div>
             </div>
             <div class="map-wrap" data-open="${s.id}">
-              <img src="${s.img}" alt="Mapa sali ${s.sala} o godzinie ${s.time}" loading="lazy" />
+              <img src="${s.img}?v=${v}" alt="Mapa sali ${s.sala} o godzinie ${s.time}" loading="lazy" />
               <span class="zoom-hint">🔍 Powiększ</span>
             </div>
             <div class="card-foot">
@@ -827,7 +788,7 @@
     }
 
     function openModalById(id) {
-      modalIndex = SESSIONS.findIndex(s => s.id === id);
+      modalIndex = DATA.sessions.findIndex(s => s.id === id);
       if (modalIndex < 0) return;
       syncModal();
       document.getElementById("modal").classList.add("open");
@@ -841,18 +802,41 @@
     }
 
     function syncModal() {
-      const s = SESSIONS[modalIndex];
+      const s = DATA.sessions[modalIndex];
       if (!s) return;
-      const tags = [s.sala, s.infinity ? "INFINITY VISION" : null, s.laser ? "Laser" : null, s.statusLabel].filter(Boolean).join(" • ");
+      const seatsTxt = s.totalSeats ? `Wolne: ${s.availableSeats}/${s.totalSeats} (${s.freePct}%)` : s.statusLabel;
+      const tags = [s.sala, seatsTxt, s.infinity ? "INFINITY VISION" : null, s.laser ? "Laser" : null].filter(Boolean).join(" • ");
       document.getElementById("modalTitle").textContent = `${s.time} – ${s.end} (${s.sala})`;
       document.getElementById("modalSub").textContent = `${tags}  |  VIP: ${s.vipSoldOut ? "wyprzedane" : s.prices.vip}, Std: ${s.prices.std}, Promo: ${s.prices.promo}, Super: ${s.prices.sup}`;
-      document.getElementById("modalImg").src = s.img;
+      document.getElementById("modalImg").src = `${s.img}?v=${DATA.version}`;
       document.getElementById("modalBuy").href = s.url;
       const pickBtn = document.getElementById("modalPick");
       const isPicked = picks.has(s.id);
       pickBtn.textContent = isPicked ? "✓ Pasuje mi" : "+ Pasuje mi";
       pickBtn.classList.toggle("picked", isPicked);
     }
+
+    async function loadData(isManual = false) {
+      try {
+        const res = await fetch(`data.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const fresh = await res.json();
+        const changed = fresh.version !== DATA.version;
+        DATA = fresh;
+        updateHeaderStatus();
+        updateFilterCounts();
+        render();
+        updatePickBar();
+        if (modalIndex >= 0) syncModal();
+        if (isManual) {
+          showToast(changed ? "Pobrano nowszy stan miejsc!" : "Masz już najświeższą wersję 👍");
+        }
+      } catch (err) {
+        document.getElementById("updateLabel").textContent = "Nie udało się pobrać data.json — odśwież stronę.";
+      }
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", () => loadData(true));
 
     document.getElementById("filters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
@@ -864,37 +848,30 @@
 
     document.getElementById("grid").addEventListener("click", (e) => {
       const pickBtn = e.target.closest("[data-pick]");
-      if (pickBtn) {
-        togglePick(pickBtn.dataset.pick);
-        return;
-      }
+      if (pickBtn) { togglePick(pickBtn.dataset.pick); return; }
       const mapWrap = e.target.closest("[data-open]");
-      if (mapWrap) {
-        openModalById(mapWrap.dataset.open);
-      }
+      if (mapWrap) openModalById(mapWrap.dataset.open);
     });
 
     document.getElementById("modalClose").addEventListener("click", closeModal);
-    document.getElementById("modal").addEventListener("click", (e) => {
-      if (e.target.id === "modal") closeModal();
-    });
+    document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
     document.getElementById("modalPrev").addEventListener("click", () => {
-      modalIndex = (modalIndex - 1 + SESSIONS.length) % SESSIONS.length;
+      modalIndex = (modalIndex - 1 + DATA.sessions.length) % DATA.sessions.length;
       syncModal();
     });
     document.getElementById("modalNext").addEventListener("click", () => {
-      modalIndex = (modalIndex + 1) % SESSIONS.length;
+      modalIndex = (modalIndex + 1) % DATA.sessions.length;
       syncModal();
     });
     document.getElementById("modalPick").addEventListener("click", () => {
-      if (modalIndex >= 0) togglePick(SESSIONS[modalIndex].id);
+      if (modalIndex >= 0) togglePick(DATA.sessions[modalIndex].id);
     });
 
     document.addEventListener("keydown", (e) => {
       if (modalIndex < 0) return;
       if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowLeft") { modalIndex = (modalIndex - 1 + SESSIONS.length) % SESSIONS.length; syncModal(); }
-      if (e.key === "ArrowRight") { modalIndex = (modalIndex + 1) % SESSIONS.length; syncModal(); }
+      if (e.key === "ArrowLeft") { modalIndex = (modalIndex - 1 + DATA.sessions.length) % DATA.sessions.length; syncModal(); }
+      if (e.key === "ArrowRight") { modalIndex = (modalIndex + 1) % DATA.sessions.length; syncModal(); }
     });
 
     document.getElementById("clearPicks").addEventListener("click", () => {
@@ -904,10 +881,10 @@
     });
 
     document.getElementById("copyPicks").addEventListener("click", async () => {
-      const chosen = SESSIONS.filter(s => picks.has(s.id));
+      const chosen = DATA.sessions.filter(s => picks.has(s.id));
       if (!chosen.length) return;
       const msg = `Avengers: Doomsday (pt. 18.12, Multikino Kraków, 2D Napisy) — pasują mi:\n` +
-        chosen.map(s => `• ${s.time} (${s.sala}${s.infinity ? ", INFINITY VISION" : ""})`).join("\n");
+        chosen.map(s => `• ${s.time} (${s.sala}${s.infinity ? ", INFINITY VISION" : ""}, wolne: ${s.availableSeats}/${s.totalSeats})`).join("\n");
       try {
         await navigator.clipboard.writeText(msg);
       } catch {
@@ -918,13 +895,11 @@
         document.execCommand("copy");
         ta.remove();
       }
-      const toast = document.getElementById("toast");
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2600);
+      showToast("Skopiowano wybór! Wklej ekipie na czat 👍");
     });
 
-    render();
-    updatePickBar();
+    loadData(false);
+    setInterval(updateHeaderStatus, 60000);
   </script>
 </body>
 </html>

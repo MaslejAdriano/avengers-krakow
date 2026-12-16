@@ -1,0 +1,386 @@
+{
+  "updatedAt": "2026-12-16T11:21:03.292Z",
+  "updatedAtPl": "16.12.2026, 12:21",
+  "version": 1797420063292,
+  "sessions": [
+    {
+      "id": "142169",
+      "time": "13:20",
+      "end": "16:17",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat",
+        "SUPERHIT"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/142169",
+      "sala": "Sala 4",
+      "img": "img/13-20_142169.webp",
+      "availableSeats": 74,
+      "totalSeats": 181,
+      "freePct": 41,
+      "vipSoldOut": true,
+      "status": "busy",
+      "statusLabel": "Mocno zajęta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148378",
+      "time": "13:40",
+      "end": "16:37",
+      "attributes": [
+        "INFINITY VISION",
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": true,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148378",
+      "sala": "Sala 2",
+      "img": "img/13-40_148378.webp",
+      "availableSeats": 173,
+      "totalSeats": 188,
+      "freePct": 92,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "38,90 zł",
+        "std": "33,90 zł",
+        "promo": "28,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148406",
+      "time": "15:10",
+      "end": "18:07",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148406",
+      "sala": "Sala 10",
+      "img": "img/15-10_148406.webp",
+      "availableSeats": 172,
+      "totalSeats": 181,
+      "freePct": 95,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "38,90 zł",
+        "std": "33,90 zł",
+        "promo": "28,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "140078",
+      "time": "15:15",
+      "end": "18:12",
+      "attributes": [
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat",
+        "SUPERHIT"
+      ],
+      "laser": false,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140078",
+      "sala": "Sala 12",
+      "img": "img/15-15_140078.webp",
+      "availableSeats": 216,
+      "totalSeats": 432,
+      "freePct": 50,
+      "vipSoldOut": false,
+      "status": "mid",
+      "statusLabel": "Częściowo zajęta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148443",
+      "time": "16:30",
+      "end": "19:27",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148443",
+      "sala": "Sala 7",
+      "img": "img/16-30_148443.webp",
+      "availableSeats": 157,
+      "totalSeats": 181,
+      "freePct": 87,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148403",
+      "time": "18:30",
+      "end": "21:27",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148403",
+      "sala": "Sala 10",
+      "img": "img/18-30_148403.webp",
+      "availableSeats": 165,
+      "totalSeats": 181,
+      "freePct": 91,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "42,90 zł",
+        "std": "37,90 zł",
+        "promo": "32,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "140080",
+      "time": "19:00",
+      "end": "21:57",
+      "attributes": [
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat",
+        "SUPERHIT"
+      ],
+      "laser": false,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140080",
+      "sala": "Sala 12",
+      "img": "img/19-00_140080.webp",
+      "availableSeats": 80,
+      "totalSeats": 432,
+      "freePct": 19,
+      "vipSoldOut": true,
+      "status": "busy",
+      "statusLabel": "Mocno zajęta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148442",
+      "time": "19:50",
+      "end": "22:47",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148442",
+      "sala": "Sala 7",
+      "img": "img/19-50_148442.webp",
+      "availableSeats": 170,
+      "totalSeats": 181,
+      "freePct": 94,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "42,90 zł",
+        "std": "37,90 zł",
+        "promo": "32,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "140060",
+      "time": "20:40",
+      "end": "23:37",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat",
+        "SUPERHIT"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/140060",
+      "sala": "Sala 4",
+      "img": "img/20-40_140060.webp",
+      "availableSeats": 25,
+      "totalSeats": 181,
+      "freePct": 14,
+      "vipSoldOut": true,
+      "status": "busy",
+      "statusLabel": "Mocno zajęta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148376",
+      "time": "21:15",
+      "end": "00:12",
+      "attributes": [
+        "INFINITY VISION",
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": true,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148376",
+      "sala": "Sala 2",
+      "img": "img/21-15_148376.webp",
+      "availableSeats": 147,
+      "totalSeats": 188,
+      "freePct": 78,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Dużo miejsc",
+      "prices": {
+        "vip": "42,90 zł",
+        "std": "37,90 zł",
+        "promo": "32,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148312",
+      "time": "21:50",
+      "end": "00:47",
+      "attributes": [
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": false,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148312",
+      "sala": "Sala 8",
+      "img": "img/21-50_148312.webp",
+      "availableSeats": 118,
+      "totalSeats": 124,
+      "freePct": 95,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "42,90 zł",
+        "std": "37,90 zł",
+        "promo": "32,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148392",
+      "time": "22:20",
+      "end": "01:17",
+      "attributes": [
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": false,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148392",
+      "sala": "Sala 12",
+      "img": "img/22-20_148392.webp",
+      "availableSeats": 420,
+      "totalSeats": 432,
+      "freePct": 97,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    },
+    {
+      "id": "148487",
+      "time": "23:50",
+      "end": "02:47",
+      "attributes": [
+        "Projektor laserowy",
+        "NAPISY POLSKIE",
+        "2D",
+        "Single Seat"
+      ],
+      "laser": true,
+      "infinity": false,
+      "format": "2D",
+      "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148487",
+      "sala": "Sala 5",
+      "img": "img/23-50_148487.webp",
+      "availableSeats": 316,
+      "totalSeats": 326,
+      "freePct": 97,
+      "vipSoldOut": false,
+      "status": "loose",
+      "statusLabel": "Prawie pusta",
+      "prices": {
+        "vip": "40,90 zł",
+        "std": "35,90 zł",
+        "promo": "30,90 zł",
+        "sup": "21,90 zł"
+      }
+    }
+  ]
+}
