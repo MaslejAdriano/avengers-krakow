@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T12:32:10.263Z",
-  "updatedAtPl": "17.12.2026, 13:32",
-  "version": 1797510730263,
+  "updatedAt": "2026-12-17T13:00:47.294Z",
+  "updatedAtPl": "17.12.2026, 14:00",
+  "version": 1797512447294,
   "sessions": [
     {
       "id": "142169",
@@ -284,9 +284,9 @@
       "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148376",
       "sala": "Sala 2",
       "img": "img/21-15_148376.webp",
-      "availableSeats": 93,
+      "availableSeats": 91,
       "totalSeats": 188,
-      "freePct": 49,
+      "freePct": 48,
       "vipSoldOut": false,
       "status": "mid",
       "statusLabel": "Częściowo zajęta",
