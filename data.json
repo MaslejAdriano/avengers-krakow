@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T14:01:39.602Z",
-  "updatedAtPl": "17.12.2026, 15:01",
-  "version": 1797516099602,
+  "updatedAt": "2026-12-17T14:30:40.094Z",
+  "updatedAtPl": "17.12.2026, 15:30",
+  "version": 1797517840094,
   "sessions": [
     {
       "id": "142169",
@@ -50,9 +50,9 @@
       "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148378",
       "sala": "Sala 2",
       "img": "img/13-40_148378.webp",
-      "availableSeats": 165,
+      "availableSeats": 163,
       "totalSeats": 188,
-      "freePct": 88,
+      "freePct": 87,
       "vipSoldOut": false,
       "status": "loose",
       "statusLabel": "Prawie pusta",
@@ -137,7 +137,7 @@
       "url": "https://www.multikino.pl/rezerwacja-biletow/podsumowanie/0005/HO00002550/148443",
       "sala": "Sala 7",
       "img": "img/16-30_148443.webp",
-      "availableSeats": 136,
+      "availableSeats": 135,
       "totalSeats": 181,
       "freePct": 75,
       "vipSoldOut": false,
